@@ -132,6 +132,31 @@
     .footer-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:15px;color:var(--dim);font-size:10px}
     .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202027;border:1px solid #444;color:#fff;border-radius:12px;padding:11px 16px;font-size:12px;font-weight:700;z-index:2000;transition:.25s;box-shadow:0 12px 30px #0008}
     .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .download-top-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px, .72fr);align-items:center;gap:18px;margin-bottom:15px;padding:16px 18px}
+    .download-top-panel .panel-title{margin-bottom:4px}
+    .download-top-panel p{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+    .download-top-actions{display:grid;gap:8px}
+    .download-top-actions .copy-btn{margin:0}
+    .player-ratio .plyr__video-wrapper{height:100%}
+    .player-ratio .plyr__controls{padding:9px 12px}
+    .player-ratio .plyr__progress__container{flex:1;min-width:30px}
+    .player-ratio .plyr__progress{width:100%}
+    .player-ratio .plyr__control--overlaid{background:var(--red)}
+    .seek-feedback{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:999px;background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .15s}
+    .seek-feedback.show{opacity:1}
+    .seek-feedback i{font-size:19px}
+    .anime-request-banner{display:flex;align-items:center;gap:14px;padding:16px 18px;margin:0 0 16px;border:1px solid rgba(229,9,20,.3);border-radius:15px;background:linear-gradient(110deg,rgba(229,9,20,.13),rgba(24,24,31,.96) 55%);transition:.2s}
+    .anime-request-banner:hover{border-color:rgba(255,80,90,.65);transform:translateY(-2px)}
+    .request-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;background:rgba(229,9,20,.18);color:#ff6972;font-size:21px}
+    .request-copy{display:grid;gap:3px;min-width:0}
+    .request-copy strong{font:700 14px "Outfit",sans-serif}
+    .request-copy small{font-size:11px;color:var(--muted);line-height:1.5}
+    .request-action{margin-left:auto;white-space:nowrap;color:#ff6872;font-size:11px;font-weight:800}
+    .plyr--fullscreen-active .plyr__controls{padding:12px 18px}
+    .plyr--fullscreen-active .plyr__progress__container{flex:1!important;width:100%!important}
+    .plyr--fullscreen-active .plyr__progress{width:100%!important}
+
     @media(max-width:1050px){
       .player-layout{grid-template-columns:minmax(0,1fr) 270px;gap:15px}
       .external-grid{grid-template-columns:repeat(3,1fr)}
@@ -152,7 +177,8 @@
       .nav-btn{padding:0 10px}
       .hero{padding-top:14px}
       .player-layout{grid-template-columns:1fr}
-      .sidebar{display:grid;grid-template-columns:1fr 1fr}
+      .sidebar{display:grid;grid-template-columns:1fr}
+      .download-top-panel{grid-template-columns:1fr;gap:10px}
       .watch-title{margin-top:15px}
       .similar-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:1px 1px 12px;gap:11px}
       .anime-card{flex:0 0 170px;scroll-snap-align:start}
@@ -173,6 +199,10 @@
       .watch-title{font-size:20px}
       .chip{font-size:10px;padding:6px 8px}
       .sidebar{grid-template-columns:1fr}
+      .download-top-panel{padding:14px}
+      .anime-request-banner{align-items:flex-start;padding:13px;gap:10px}
+      .request-icon{width:38px;height:38px;flex-basis:38px}
+      .request-action{font-size:10px;align-self:center}
       .external-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
       .external-card{min-height:82px}
       .external-card i{font-size:22px}
@@ -189,12 +219,13 @@
 <header class="topbar">
   <div class="container nav-inner">
     <button class="icon-btn mobile-menu" type="button" aria-label="Open navigation" onclick="toggleMenu()"><i class="bi bi-list"></i></button>
-    <a class="brand" href="https://t.me/AnimeDoses" aria-label="The Breakdown Bros home">
+    <a class="brand" href="https://t.me/Filmy_Doses" aria-label="The Breakdown Bros home">
       <img src="https://i.ibb.co/fGqXZKVp/IMG-20260417-092940-380.jpg" alt="The Breakdown Bros logo">
       <span><span class="brand-name">THE BREAKDOWN BROS</span><span class="brand-sub">Anime Doses Stream</span></span>
     </a>
     <nav class="nav-links" id="desktopNav">
-      <a class="active" href="https://t.me/AnimeDoses">Home</a>
+      <a class="active" href="https://t.me/Filmy_Doses" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/THEBREAKDOWNBROS" target="_blank" rel="noopener">Anime News</a>
       <a href="#videoPlayerSection">Watch</a>
       <a href="#similarAnimeSection">Discover Anime</a>
     </nav>
@@ -204,7 +235,7 @@
     </form>
     <div class="nav-actions">
       <button class="icon-btn" type="button" onclick="shareCurrentPage()" aria-label="Share page" title="Share"><i class="bi bi-share"></i></button>
-      <a class="nav-btn red" href="https://youtube.com/@thebreakdownbro?si=n9rpw8EFgYv6Xvri" target="_blank" rel="noopener"><i class="bi bi-youtube"></i><span class="subscribe-text">Subscribe</span></a>
+      <a class="nav-btn red" href="https://youtube.com/@thebreakdownbro?si=vNePTKFLTVq8SNOe" target="_blank" rel="noopener"><i class="bi bi-youtube"></i><span class="subscribe-text">Subscribe</span></a>
     </div>
   </div>
   <div class="container mobile-search">
@@ -214,7 +245,7 @@
     </form>
   </div>
   <nav id="mobileNav" hidden style="padding:0 14px 14px;gap:18px;flex-wrap:wrap">
-    <a href="https://t.me/AnimeDoses">Home</a><a href="#videoPlayerSection">Watch</a><a href="#similarAnimeSection">Discover Anime</a>
+    <a href="https://t.me/Filmy_Doses">Home</a><a href="#videoPlayerSection">Watch</a><a href="#similarAnimeSection">Discover Anime</a>
   </nav>
 </header>
 
@@ -222,11 +253,22 @@
   <section class="hero" id="videoPlayerSection">
     <div class="container player-layout">
       <div class="player-column">
+        <div class="panel download-panel download-top-panel">
+          <div class="download-top-copy">
+            <div class="panel-title"><i class="bi bi-cloud-arrow-down-fill"></i> Download Episode</div>
+            <p>Save the current video file to your device for offline viewing, where permitted.</p>
+          </div>
+          <div class="download-top-actions">
+            <button class="download-main" type="button" onclick="Download()"><i class="bi bi-download"></i> Download Now</button>
+            <button class="copy-btn" type="button" onclick="copyStreamLink()"><i class="bi bi-link-45deg"></i> <span id="copyBtnText">Copy Direct Stream URL</span></button>
+          </div>
+        </div>
         <div class="player-shell">
-          <div class="player-ratio">
-            <video id="player" playsinline controls preload="metadata" poster="https://i.ibb.co/fGqXZKVp/IMG-20260417-092940-380.jpg">
+          <div class="player-ratio" id="playerTouchArea">
+            <video id="player" playsinline controls preload="metadata">
               <source src="{{file_url}}" type="video/mp4">
             </video>
+            <div class="seek-feedback" id="seekFeedback" aria-hidden="true"><i class="bi bi-rewind-fill"></i><span>10 seconds</span></div>
           </div>
           <div class="player-caption">
             <span><i class="live-dot"></i>NOW PLAYING</span>
@@ -261,27 +303,24 @@
           </div>
           <div class="notices">
             <div class="notice warn"><i class="bi bi-exclamation-triangle"></i><span><strong>Playback issue?</strong> Some browsers may not support every video or audio codec. Try VLC or MX Player if the browser player cannot play the file.</span></div>
-            <div class="notice info"><i class="bi bi-life-preserver"></i><span><strong>Link not working?</strong> <a href="https://telegram.me/Filmydosesbot" target="_blank" rel="noopener">Report the issue here</a> so the link can be checked.</span></div>
+            <div class="notice info"><i class="bi bi-life-preserver"></i><span><strong>Link not working?</strong> <a href="https://t.me/Filmydosesbot" target="_blank" rel="noopener">Report the issue here</a> so the link can be checked.</span></div>
           </div>
         </section>
       </div>
 
       <aside class="sidebar">
-        <div class="panel download-panel">
-          <div class="panel-title"><i class="bi bi-cloud-arrow-down-fill"></i> Download Episode</div>
-          <p>Save the current video file to your device for offline viewing, where permitted.</p>
-          <button class="download-main" type="button" onclick="Download()"><i class="bi bi-download"></i> Download Now</button>
-          <button class="copy-btn" type="button" onclick="copyStreamLink()"><i class="bi bi-link-45deg"></i> <span id="copyBtnText">Copy Direct Stream URL</span></button>
-        </div>
-
         <div class="panel community-panel">
           <div class="panel-title"><i class="bi bi-people-fill"></i> Join Our Community</div>
           <p>Follow The Breakdown Bros for anime updates, recommendations and new episode alerts.</p>
           <div class="community-links">
-            <a class="community-link" href="https://t.me/Filmy_Doses" target="_blank" rel="noopener"><span><i class="bi bi-telegram" style="color:#38bdf8"></i> Telegram Updates</span><i class="bi bi-arrow-up-right"></i></a>
-            <a class="community-link" href="https://whatsapp.com/channel/0029VbCnqlq3bbUxmrkLQS23" target="_blank" rel="noopener"><span><i class="bi bi-whatsapp" style="color:#22c55e"></i> WhatsApp Channel</span><i class="bi bi-arrow-up-right"></i></a>
-            <a class="community-link" href="https://www.instagram.com/thebreakdownbro?igsh=MXdqeWw3MTZiZTkwZA==" target="_blank" rel="noopener"><span><i class="bi bi-instagram" style="color:#f472b6"></i> Instagram</span><i class="bi bi-arrow-up-right"></i></a>
-            <a class="community-link" href="https://youtube.com/@thebreakdownbro?si=n9rpw8EFgYv6Xvri" target="_blank" rel="noopener"><span><i class="bi bi-youtube" style="color:#ff4545"></i> YouTube Channel</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://t.me/Filmy_Doses" target="_blank" rel="noopener"><span><i class="bi bi-telegram" style="color:#38bdf8"></i> Main Telegram Channel</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://t.me/THEBREAKDOWNBROS" target="_blank" rel="noopener"><span><i class="bi bi-megaphone-fill" style="color:#38bdf8"></i> Anime Updates & News</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://t.me/animedosess" target="_blank" rel="noopener"><span><i class="bi bi-collection-play-fill" style="color:#a78bfa"></i> Anime Doses – More Anime</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://www.facebook.com/share/1DGigmqRYq/" target="_blank" rel="noopener"><span><i class="bi bi-facebook" style="color:#60a5fa"></i> Facebook Page</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://www.instagram.com/thebreakdownbro?evlk=MXdqeWw3MTZiZTkwZA==" target="_blank" rel="noopener"><span><i class="bi bi-instagram" style="color:#f472b6"></i> Instagram</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://youtube.com/@thebreakdownbro?si=vNePTKFLTVq8SNOe" target="_blank" rel="noopener"><span><i class="bi bi-youtube" style="color:#ff4545"></i> YouTube Channel</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://t.me/Filmydosesbot" target="_blank" rel="noopener"><span><i class="bi bi-robot" style="color:#fbbf24"></i> Contact / Support Bot</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://www.instagram.com/share/_qGMjysDv" target="_blank" rel="noopener"><span><i class="bi bi-question-circle-fill" style="color:#34d399"></i> How to Use the Anime Bot</span><i class="bi bi-arrow-up-right"></i></a>
           </div>
         </div>
       </aside>
@@ -290,9 +329,14 @@
 
   <section class="container similar-section" id="similarAnimeSection">
     <div class="similar-top">
-      <div><h2>More Anime to Explore</h2><p>Discover more titles from The Breakdown Bros</p></div>
-      <a class="explore-link" href="https://t.me/AnimeDoses" target="_blank" rel="noopener">Explore All <i class="bi bi-arrow-up-right"></i></a>
+      <div><h2>More Anime to Explore</h2><p>Find the anime you want — just send its correct name to our bot</p></div>
+      <a class="explore-link" href="https://t.me/MOVIES24X7_BOT" target="_blank" rel="noopener">Find Any Anime <i class="bi bi-arrow-up-right"></i></a>
     </div>
+    <a class="anime-request-banner" href="https://t.me/MOVIES24X7_BOT" target="_blank" rel="noopener">
+      <span class="request-icon"><i class="bi bi-robot"></i></span>
+      <span class="request-copy"><strong>Can't find your anime?</strong><small>Open our Anime Request Bot, type the correct anime name and send it. The bot will help you find available titles.</small></span>
+      <span class="request-action">Find Anime <i class="bi bi-arrow-up-right"></i></span>
+    </a>
     <div class="similar-row" id="similarAnimeContainer"></div>
   </section>
 </main>
@@ -310,10 +354,13 @@
       <div>
         <div class="section-sub" style="margin-bottom:9px;text-align:right">FOLLOW THE COMMUNITY</div>
         <div class="socials">
-          <a href="https://www.instagram.com/thebreakdownbro?igsh=MXdqeWw3MTZiZTkwZA==" aria-label="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-          <a href="https://youtube.com/@thebreakdownbro?si=n9rpw8EFgYv6Xvri" aria-label="YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
-          <a href="https://t.me/Filmy_Doses" aria-label="Telegram" target="_blank" rel="noopener"><i class="bi bi-telegram"></i></a>
-          <a href="https://whatsapp.com/channel/0029VbCnqlq3bbUxmrkLQS23" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/1DGigmqRYq/" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/thebreakdownbro?evlk=MXdqeWw3MTZiZTkwZA==" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+          <a href="https://youtube.com/@thebreakdownbro?si=vNePTKFLTVq8SNOe" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+          <a href="https://t.me/THEBREAKDOWNBROS" aria-label="Anime News" title="Anime News" target="_blank" rel="noopener"><i class="bi bi-megaphone"></i></a>
+          <a href="https://t.me/animedosess" aria-label="Anime Doses" title="Anime Doses" target="_blank" rel="noopener"><i class="bi bi-collection-play"></i></a>
+          <a href="https://t.me/Filmy_Doses" aria-label="Main Telegram" title="Main Telegram" target="_blank" rel="noopener"><i class="bi bi-telegram"></i></a>
+          <a href="https://t.me/MOVIES24X7_BOT" aria-label="Find Anime Bot" title="Find Anime Bot" target="_blank" rel="noopener"><i class="bi bi-robot"></i></a>
         </div>
       </div>
     </div>
@@ -337,9 +384,52 @@
         keyboard: { focused: true, global: true }
       });
     }
+    setupYouTubeStyleSeeking();
     enhanceMetadataFromFilename();
     renderSimilarAnime();
   });
+
+  // Double-tap the left/right side of the video to seek backward/forward by 10 seconds.
+  // A normal single tap remains controlled by Plyr (play/pause and control visibility).
+  function setupYouTubeStyleSeeking() {
+    const area = document.getElementById('playerTouchArea');
+    const video = document.getElementById('player');
+    const feedback = document.getElementById('seekFeedback');
+    if (!area || !video) return;
+    let lastTapAt = 0;
+    let lastSide = '';
+    let feedbackTimer;
+    function seekBy(seconds, side) {
+      if (!Number.isFinite(video.duration) || !video.duration) return;
+      video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + seconds));
+      if (feedback) {
+        feedback.innerHTML = side === 'left'
+          ? '<i class="bi bi-rewind-fill"></i><span>−10 seconds</span>'
+          : '<i class="bi bi-fast-forward-fill"></i><span>+10 seconds</span>';
+        feedback.classList.add('show');
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => feedback.classList.remove('show'), 650);
+      }
+    }
+    area.addEventListener('pointerup', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (event.target.closest('.plyr__controls, .plyr__control, .plyr__menu, .plyr__progress')) return;
+      const rect = area.getBoundingClientRect();
+      const ratio = (event.clientX - rect.left) / rect.width;
+      const side = ratio < .34 ? 'left' : ratio > .66 ? 'right' : 'center';
+      const now = Date.now();
+      if (side !== 'center' && side === lastSide && now - lastTapAt < 330) {
+        event.preventDefault();
+        event.stopPropagation();
+        seekBy(side === 'left' ? -10 : 10, side);
+        lastTapAt = 0;
+        lastSide = '';
+      } else {
+        lastTapAt = now;
+        lastSide = side;
+      }
+    }, true);
+  }
 
   function enhanceMetadataFromFilename() {
     const titleEl = document.getElementById('myDiv');
@@ -360,11 +450,11 @@
   // Replace titles, poster URLs and destination links with your own entries.
   // Use genuine poster/image URLs; placeholder images are intentionally not hard-coded.
   const SIMILAR_ANIME_DATA = [
-    { title: "Solo Leveling", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: "https://t.me/AnimeDoses" },
-    { title: "Jujutsu Kaisen", info: "Season 1 & 2", language: "Dual Audio", poster: "", url: "https://t.me/AnimeDoses" },
-    { title: "Demon Slayer", info: "Multiple Arcs", language: "Hindi Dub", poster: "", url: "https://t.me/AnimeDoses" },
-    { title: "The Eminence in Shadow", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: "https://t.me/AnimeDoses" },
-    { title: "Hell's Paradise", info: "Season 1", language: "Hindi Dub", poster: "", url: "https://t.me/AnimeDoses" }
+    { title: "Solo Leveling", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
+    { title: "Jujutsu Kaisen", info: "Season 1 & 2", language: "Dual Audio", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
+    { title: "Demon Slayer", info: "Multiple Arcs", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
+    { title: "The Eminence in Shadow", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
+    { title: "Hell's Paradise", info: "Season 1", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" }
   ];
 
   function renderSimilarAnime() {
