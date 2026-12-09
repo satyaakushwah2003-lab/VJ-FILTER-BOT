@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -75,12 +76,7 @@
     .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px}
     .panel-title{font:700 15px "Outfit",sans-serif;margin:0 0 13px;display:flex;align-items:center;gap:9px}
     .panel-title i{color:#ff555f}
-    .download-panel{background:linear-gradient(145deg,#211014,#121216 68%);border-color:rgba(229,9,20,.24)}
-    .download-panel p,.community-panel p{font-size:12px;line-height:1.6;color:var(--muted);margin:7px 0 14px}
-    .download-main{width:100%;height:46px;border:0;border-radius:11px;background:linear-gradient(110deg,#e50914,#b91c1c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 22px rgba(229,9,20,.2);transition:.2s}
-    .download-main:hover{transform:translateY(-2px);filter:brightness(1.12)}
-    .copy-btn{width:100%;margin-top:9px;height:40px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.045);color:#eee;font-size:12px;font-weight:700}
-    .copy-btn:hover{background:rgba(255,255,255,.09)}
+    .community-panel p{font-size:12px;line-height:1.6;color:var(--muted);margin:7px 0 14px}
     .community-links{display:grid;gap:8px}
     .community-link{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:600;color:#ddd;transition:.2s}
     .community-link:hover{border-color:#555;background:var(--surface3)}
@@ -132,12 +128,14 @@
     .footer-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:15px;color:var(--dim);font-size:10px}
     .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202027;border:1px solid #444;color:#fff;border-radius:12px;padding:11px 16px;font-size:12px;font-weight:700;z-index:2000;transition:.25s;box-shadow:0 12px 30px #0008}
     .toast.show{opacity:1;transform:translate(-50%,0)}
-
-    .download-top-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px, .72fr);align-items:center;gap:18px;margin-bottom:15px;padding:16px 18px}
-    .download-top-panel .panel-title{margin-bottom:4px}
-    .download-top-panel p{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
-    .download-top-actions{display:grid;gap:8px}
-    .download-top-actions .copy-btn{margin:0}
+    .player-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 18px}
+    .download-main{width:100%;height:46px;border:0;border-radius:11px;background:linear-gradient(110deg,#e50914,#b91c1c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 22px rgba(229,9,20,.2);transition:.2s}
+    .download-main:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    .copy-btn{width:100%;margin-top:9px;height:40px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.045);color:#eee;font-size:12px;font-weight:700}
+    .copy-btn:hover{background:rgba(255,255,255,.09)}
+    .player-actions .download-main,.player-actions .copy-btn{height:45px;margin:0}
+    .player-actions .copy-btn{border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:#eee;font-size:12px;font-weight:800}
+    .player-actions .copy-btn:hover{background:var(--surface3);border-color:#555}
     .player-ratio .plyr__video-wrapper{height:100%}
     .player-ratio .plyr__controls{padding:9px 12px}
     .player-ratio .plyr__progress__container{flex:1;min-width:30px}
@@ -178,7 +176,6 @@
       .hero{padding-top:14px}
       .player-layout{grid-template-columns:1fr}
       .sidebar{display:grid;grid-template-columns:1fr}
-      .download-top-panel{grid-template-columns:1fr;gap:10px}
       .watch-title{margin-top:15px}
       .similar-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:1px 1px 12px;gap:11px}
       .anime-card{flex:0 0 170px;scroll-snap-align:start}
@@ -199,7 +196,6 @@
       .watch-title{font-size:20px}
       .chip{font-size:10px;padding:6px 8px}
       .sidebar{grid-template-columns:1fr}
-      .download-top-panel{padding:14px}
       .anime-request-banner{align-items:flex-start;padding:13px;gap:10px}
       .request-icon{width:38px;height:38px;flex-basis:38px}
       .request-action{font-size:10px;align-self:center}
@@ -210,6 +206,9 @@
       .notices{grid-template-columns:1fr}
       .section-heading h2{font-size:16px}
       .similar-top h2{font-size:18px}
+    }
+    @media(max-width:576px){
+      .player-actions{grid-template-columns:1fr}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
@@ -231,7 +230,7 @@
     </nav>
     <form class="search desktop-search" onsubmit="handleAnimeSearch(event)">
       <input id="desktopSearchInput" type="search" placeholder="Search anime..." aria-label="Search anime">
-      <button aria-label="Search"><i class="bi bi-search"></i></button>
+      <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
     </form>
     <div class="nav-actions">
       <button class="icon-btn" type="button" onclick="shareCurrentPage()" aria-label="Share page" title="Share"><i class="bi bi-share"></i></button>
@@ -241,7 +240,7 @@
   <div class="container mobile-search">
     <form class="search" onsubmit="handleAnimeSearch(event)">
       <input id="mobileSearchInput" type="search" placeholder="Search anime episodes..." aria-label="Search anime">
-      <button aria-label="Search"><i class="bi bi-search"></i></button>
+      <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
     </form>
   </div>
   <nav id="mobileNav" hidden style="padding:0 14px 14px;gap:18px;flex-wrap:wrap">
@@ -253,16 +252,6 @@
   <section class="hero" id="videoPlayerSection">
     <div class="container player-layout">
       <div class="player-column">
-        <div class="panel download-panel download-top-panel">
-          <div class="download-top-copy">
-            <div class="panel-title"><i class="bi bi-cloud-arrow-down-fill"></i> Download Episode</div>
-            <p>Save the current video file to your device for offline viewing, where permitted.</p>
-          </div>
-          <div class="download-top-actions">
-            <button class="download-main" type="button" onclick="Download()"><i class="bi bi-download"></i> Download Now</button>
-            <button class="copy-btn" type="button" onclick="copyStreamLink()"><i class="bi bi-link-45deg"></i> <span id="copyBtnText">Copy Direct Stream URL</span></button>
-          </div>
-        </div>
         <div class="player-shell">
           <div class="player-ratio" id="playerTouchArea">
             <video id="player" playsinline controls preload="metadata">
@@ -274,6 +263,11 @@
             <span><i class="live-dot"></i>NOW PLAYING</span>
             <span class="quality-label"><i class="bi bi-badge-hd"></i> THE BREAKDOWN BROS</span>
           </div>
+        </div>
+
+        <div class="player-actions" aria-label="Anime download and link actions">
+          <button class="download-main" type="button" onclick="Download()"><i class="bi bi-cloud-arrow-down-fill"></i> Download Anime</button>
+          <button class="copy-btn" type="button" onclick="copyStreamLink()"><i class="bi bi-link-45deg"></i> <span id="copyBtnText">Copy Direct Link</span></button>
         </div>
 
         <h1 class="watch-title" id="myDiv">{{file_name}}</h1>
@@ -320,6 +314,7 @@
             <a class="community-link" href="https://www.instagram.com/thebreakdownbro?evlk=MXdqeWw3MTZiZTkwZA==" target="_blank" rel="noopener"><span><i class="bi bi-instagram" style="color:#f472b6"></i> Instagram</span><i class="bi bi-arrow-up-right"></i></a>
             <a class="community-link" href="https://youtube.com/@thebreakdownbro?si=vNePTKFLTVq8SNOe" target="_blank" rel="noopener"><span><i class="bi bi-youtube" style="color:#ff4545"></i> YouTube Channel</span><i class="bi bi-arrow-up-right"></i></a>
             <a class="community-link" href="https://t.me/Filmydosesbot" target="_blank" rel="noopener"><span><i class="bi bi-robot" style="color:#fbbf24"></i> Contact / Support Bot</span><i class="bi bi-arrow-up-right"></i></a>
+            <a class="community-link" href="https://t.me/MOVIES24X7_BOT" target="_blank" rel="noopener"><span><i class="bi bi-search" style="color:#34d399"></i> Find / Request Any Anime</span><i class="bi bi-arrow-up-right"></i></a>
             <a class="community-link" href="https://www.instagram.com/share/_qGMjysDv" target="_blank" rel="noopener"><span><i class="bi bi-question-circle-fill" style="color:#34d399"></i> How to Use the Anime Bot</span><i class="bi bi-arrow-up-right"></i></a>
           </div>
         </div>
@@ -372,11 +367,13 @@
 
 <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
 <script>
+  const ANIME_SEARCH_BOT = "https://t.me/MOVIES24X7_BOT";
+
   document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-  // Plyr setup. Native controls remain available if the library fails to load.
   document.addEventListener('DOMContentLoaded', () => {
     const video = document.getElementById('player');
+
     if (window.Plyr && video) {
       new Plyr(video, {
         controls: ['play-large','rewind','play','fast-forward','progress','current-time','duration','mute','volume','settings','pip','fullscreen'],
@@ -384,40 +381,48 @@
         keyboard: { focused: true, global: true }
       });
     }
+
     setupYouTubeStyleSeeking();
     enhanceMetadataFromFilename();
     renderSimilarAnime();
   });
 
-  // Double-tap the left/right side of the video to seek backward/forward by 10 seconds.
-  // A normal single tap remains controlled by Plyr (play/pause and control visibility).
   function setupYouTubeStyleSeeking() {
     const area = document.getElementById('playerTouchArea');
     const video = document.getElementById('player');
     const feedback = document.getElementById('seekFeedback');
+
     if (!area || !video) return;
+
     let lastTapAt = 0;
     let lastSide = '';
     let feedbackTimer;
+
     function seekBy(seconds, side) {
       if (!Number.isFinite(video.duration) || !video.duration) return;
+
       video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + seconds));
+
       if (feedback) {
         feedback.innerHTML = side === 'left'
           ? '<i class="bi bi-rewind-fill"></i><span>−10 seconds</span>'
           : '<i class="bi bi-fast-forward-fill"></i><span>+10 seconds</span>';
+
         feedback.classList.add('show');
         clearTimeout(feedbackTimer);
         feedbackTimer = setTimeout(() => feedback.classList.remove('show'), 650);
       }
     }
+
     area.addEventListener('pointerup', event => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       if (event.target.closest('.plyr__controls, .plyr__control, .plyr__menu, .plyr__progress')) return;
+
       const rect = area.getBoundingClientRect();
       const ratio = (event.clientX - rect.left) / rect.width;
       const side = ratio < .34 ? 'left' : ratio > .66 ? 'right' : 'center';
       const now = Date.now();
+
       if (side !== 'center' && side === lastSide && now - lastTapAt < 330) {
         event.preventDefault();
         event.stopPropagation();
@@ -434,12 +439,15 @@
   function enhanceMetadataFromFilename() {
     const titleEl = document.getElementById('myDiv');
     if (!titleEl) return;
+
     const rawName = titleEl.textContent.trim();
     const seasonEl = document.getElementById('detectedSeasonBadge');
     const seasonMatch = rawName.match(/(S\d{1,2}\s*E\d{1,3}|Season\s*\d+|Ep(?:isode)?\s*\d+)/i);
+
     if (seasonMatch && seasonEl) seasonEl.textContent = seasonMatch[0].toUpperCase();
 
     const langEl = document.getElementById('detectedLangBadge');
+
     if (langEl) {
       if (/dual/i.test(rawName)) langEl.innerHTML = '<i class="bi bi-translate"></i> Dual Audio';
       else if (/hindi/i.test(rawName)) langEl.innerHTML = '<i class="bi bi-translate"></i> Hindi Dubbed';
@@ -447,80 +455,121 @@
     }
   }
 
-  // Replace titles, poster URLs and destination links with your own entries.
-  // Use genuine poster/image URLs; placeholder images are intentionally not hard-coded.
   const SIMILAR_ANIME_DATA = [
-    { title: "Solo Leveling", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
-    { title: "Jujutsu Kaisen", info: "Season 1 & 2", language: "Dual Audio", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
-    { title: "Demon Slayer", info: "Multiple Arcs", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
-    { title: "The Eminence in Shadow", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" },
-    { title: "Hell's Paradise", info: "Season 1", language: "Hindi Dub", poster: "", url: "https://t.me/MOVIES24X7_BOT" }
+    { title: "Solo Leveling", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: ANIME_SEARCH_BOT },
+    { title: "Jujutsu Kaisen", info: "Season 1 & 2", language: "Dual Audio", poster: "", url: ANIME_SEARCH_BOT },
+    { title: "Demon Slayer", info: "Multiple Arcs", language: "Hindi Dub", poster: "", url: ANIME_SEARCH_BOT },
+    { title: "The Eminence in Shadow", info: "Season 1 & 2", language: "Hindi Dub", poster: "", url: ANIME_SEARCH_BOT },
+    { title: "Hell's Paradise", info: "Season 1", language: "Hindi Dub", poster: "", url: ANIME_SEARCH_BOT }
   ];
 
   function renderSimilarAnime() {
     const container = document.getElementById('similarAnimeContainer');
     if (!container) return;
+
     container.innerHTML = SIMILAR_ANIME_DATA.map(anime => {
       const safeTitle = escapeHTML(anime.title);
       const safeInfo = escapeHTML(anime.info);
       const safeLanguage = escapeHTML(anime.language);
       const safeUrl = safeAttribute(anime.url);
-      const poster = anime.poster ? `<img src="${safeAttribute(anime.poster)}" alt="${safeTitle}" loading="lazy" onerror="this.remove()">` : '';
+      const poster = anime.poster
+        ? `<img src="${safeAttribute(anime.poster)}" alt="${safeTitle}" loading="lazy" onerror="this.remove()">`
+        : '';
+
       return `<a class="anime-card" href="${safeUrl}" target="_blank" rel="noopener">
         <div class="poster">${poster}<span class="poster-fallback"><i class="bi bi-image"></i></span><span class="poster-badge">${safeLanguage}</span></div>
         <div class="card-body"><h3 class="card-title">${safeTitle}</h3><div class="card-meta">${safeInfo}</div></div>
       </a>`;
     }).join('');
   }
+
   function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char]));
   }
+
   function safeAttribute(value) {
     return escapeHTML(value).replace(/`/g, '&#96;');
   }
 
+  // DESKTOP + MOBILE SEARCH: always open the Anime Finder Bot.
   function handleAnimeSearch(event) {
     event.preventDefault();
-    const desktop = document.getElementById('desktopSearchInput');
-    const mobile = document.getElementById('mobileSearchInput');
-    const query = (desktop && desktop.value.trim()) || (mobile && mobile.value.trim());
-    if (query) window.open('https://t.me/s/AnimeDoses?q=' + encodeURIComponent(query), '_blank', 'noopener');
+
+    const form = event.currentTarget;
+    const input = form.querySelector('input[type="search"]');
+    const query = input ? input.value.trim() : '';
+
+    if (!query) {
+      showToast('Please enter an anime name!');
+      return;
+    }
+
+    window.open(ANIME_SEARCH_BOT, '_blank', 'noopener');
   }
 
   function showToast(message) {
     const toast = document.getElementById('shareToast');
     if (!toast) return;
+
     toast.textContent = message;
     toast.classList.add('show');
+
     clearTimeout(window.__toastTimer);
     window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
   }
+
   async function copyText(text, successMessage) {
     try {
-      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
-      else {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
         const temp = document.createElement('textarea');
-        temp.value = text; temp.style.position = 'fixed'; temp.style.opacity = '0';
-        document.body.appendChild(temp); temp.select();
-        const ok = document.execCommand('copy'); temp.remove();
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+
+        const ok = document.execCommand('copy');
+        temp.remove();
+
         if (!ok) throw new Error('Copy failed');
       }
+
       showToast(successMessage);
-    } catch (error) { showToast('Unable to copy. Please copy the link manually.'); }
+    } catch (error) {
+      showToast('Unable to copy. Please copy the link manually.');
+    }
   }
+
   function shareCurrentPage() {
-    const data = { title: document.title, text: 'Watch on The Breakdown Bros', url: window.location.href };
+    const data = {
+      title: document.title,
+      text: 'Watch on The Breakdown Bros',
+      url: window.location.href
+    };
+
     if (navigator.share) navigator.share(data).catch(() => {});
     else copyText(window.location.href, 'Page link copied!');
   }
+
   function copyStreamLink() {
     copyText(Link, 'Direct stream URL copied!');
+
     const label = document.getElementById('copyBtnText');
+
     if (label) {
       label.textContent = 'Copied!';
-      setTimeout(() => label.textContent = 'Copy Direct Stream URL', 2200);
+      setTimeout(() => label.textContent = 'Copy Direct Link', 2200);
     }
   }
+
   function toggleMenu() {
     const nav = document.getElementById('mobileNav');
     nav.hidden = !nav.hidden;
@@ -528,7 +577,6 @@
   }
 
   // PRESERVED BACKEND PLAYER AND DOWNLOAD INTEGRATION
-  // Keep the /watch/ route convention used by your Python backend.
   const videolink = window.location.href;
   const Link = videolink.replace("/watch/", "/");
 
@@ -537,31 +585,37 @@
     const openVlc = `vlc://${openLink}`;
     window.location.href = openVlc;
   }
+
   function mx_player() {
     const openLink = Link;
     const openMx = `intent:${openLink}#Intent;package=com.mxtech.videoplayer.ad;end`;
     window.location.href = openMx;
   }
+
   function playit_player() {
     const openLink = Link;
     const openPlayit = `playit://playerv2/video?url=${openLink}`;
     window.location.href = openPlayit;
   }
+
   function s_player() {
     const openLink = Link;
     const openSplayer = `intent:${openLink}#Intent;action=com.young.simple.player.playback_online;package=com.young.simple.player;end`;
     window.location.href = openSplayer;
   }
+
   function km_player() {
     const openLink = Link;
     const openKmplayer = `intent:${openLink}#Intent;package=com.kmplayer;end`;
     window.location.href = openKmplayer;
   }
+
   function hd_player() {
     const openLink = Link;
     const openHDplayer = `intent:${openLink}#Intent;package=uplayer.video.player;end`;
     window.location.href = openHDplayer;
   }
+
   function Download() {
     const openLink = Link;
     window.location.href = openLink;
