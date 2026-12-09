@@ -51,8 +51,8 @@ async def start(client, message):
             buttons = [[
                 InlineKeyboardButton('⤬ ᴀᴅᴅ ᴍᴇ ᴛᴏ ʏᴏᴜʀ ɢʀᴏᴜᴘ ⤬', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
             ],[
-                InlineKeyboardButton('YouTube', url="https://youtube.com/@filmydoses"),
-                InlineKeyboardButton(' Instagram ', url='https://www.instagram.com/filmy._.doses?igsh=MXdqeWw3MTZiZTkwZA==')
+                InlineKeyboardButton('YouTube', url="https://youtube.com/@thebreakdownbro"),
+                InlineKeyboardButton(' Instagram ', url='https://www.instagram.com/thebreakdownbro')
             ],[
                 InlineKeyboardButton('Movies Channel ', url='https://t.me/Filmy_Doses'),
                 InlineKeyboardButton(' Contact us ', url='https://t.me/Filmydosesbot')
